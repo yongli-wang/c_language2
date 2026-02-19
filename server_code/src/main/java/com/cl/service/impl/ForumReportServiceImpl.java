@@ -1,0 +1,48 @@
+package com.cl.service.impl;
+
+import org.springframework.stereotype.Service;
+import java.util.Map;
+import java.util.List;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.cl.utils.PageUtils;
+import com.cl.utils.Query;
+
+
+import com.cl.dao.ForumReportDao;
+import com.cl.entity.ForumReportEntity;
+import com.cl.service.ForumReportService;
+import com.cl.entity.view.ForumReportView;
+
+@Service("forumReportService")
+public class ForumReportServiceImpl extends ServiceImpl<ForumReportDao, ForumReportEntity> implements ForumReportService {
+
+
+
+    @Override
+    public PageUtils queryPage(Map<String, Object> params) {
+        Page<ForumReportEntity> page = baseMapper.selectPage(new Query<ForumReportEntity>(params).getPage(),new QueryWrapper<ForumReportEntity>());
+        return new PageUtils(page);
+    }
+    
+    @Override
+	public PageUtils queryPage(Map<String, Object> params, QueryWrapper<ForumReportEntity> wrapper) {
+        Page<ForumReportEntity> page = baseMapper.selectPage(new Query<ForumReportEntity>(params).getPage(),wrapper);
+        Page<ForumReportView> pageVo = (Page<ForumReportView>)page.convert(ForumReportView::new);
+	    return new PageUtils(pageVo);
+ 	}
+    
+	@Override
+	public List<ForumReportView> selectListView(QueryWrapper<ForumReportEntity> wrapper) {
+		return baseMapper.selectListView(wrapper);
+	}
+
+	@Override
+	public ForumReportView selectView(QueryWrapper<ForumReportEntity> wrapper) {
+		return baseMapper.selectView(wrapper);
+	}
+
+
+}

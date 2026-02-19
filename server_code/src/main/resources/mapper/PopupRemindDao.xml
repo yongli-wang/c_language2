@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.PopupRemindDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.PopupRemindEntity" id="popupRemindMap">
+        <result property="title" column="title"/>
+        <result property="type" column="type"/>
+        <result property="brief" column="brief"/>
+        <result property="content" column="content"/>
+        <result property="remindTime" column="remind_time"/>
+        <result property="userid" column="userid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.PopupRemindView" >
+
+		SELECT  popup_remind.* FROM popup_remind  popup_remind 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.PopupRemindView" >
+		SELECT * FROM popup_remind  popup_remind <where>${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
